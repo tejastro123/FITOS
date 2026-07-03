@@ -1,0 +1,28 @@
+# Build output
+dist/
+build/
+coverage/
+
+# Dependencies
+node_modules/
+
+# Native platforms
+android/
+ios/
+
+# Generated / lock files
+package-lock.json
+*.min.js
+*.min.css
+
+# Public assets (images, fonts — don't reformat)
+public/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Misc
+eslint-report.html
+*.log

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitOS X — Offline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #71717a;
+      font-size: 0.875rem;
+      max-width: 320px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      max-width: 300px;
+      margin-bottom: 2rem;
+    }
+    .feature {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      color: #a1a1aa;
+    }
+    button {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #09090b;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <div class="icon">📵</div>
+  <h1>You're Offline</h1>
+  <p>
+    No network detected. FitOS X works fully offline — your data is safely stored on this device.
+    All changes sync automatically when you reconnect.
+  </p>
+  <div class="features">
+    <div class="feature">✅ Nutrition</div>
+    <div class="feature">✅ Workouts</div>
+    <div class="feature">✅ Habits</div>
+    <div class="feature">✅ Sleep Log</div>
+    <div class="feature">✅ Water</div>
+    <div class="feature">✅ Steps</div>
+    <div class="feature">✅ Analytics</div>
+    <div class="feature">✅ Reports</div>
+  </div>
+  <button onclick="window.location.href='/'">Open App →</button>
+</body>
+</html>

@@ -1,0 +1,743 @@
+// ── SCHEDULE ─────────────────────────────────────────────────────────────────
+export const SCHEDULE = [
+  { time: '6:00 AM', activity: 'Wake up + 500ml warm lemon water', icon: '💧', hour: 6, min: 0 },
+  {
+    time: '6:15 AM',
+    activity: 'Morning walk / light brisk walk (30 min)',
+    icon: '🚶',
+    hour: 6,
+    min: 15,
+  },
+  { time: '7:00 AM', activity: 'Breakfast prep & high-protein meal', icon: '🍳', hour: 7, min: 0 },
+  {
+    time: '7:30 AM',
+    activity: 'Leave for college / commute movement',
+    icon: '🎓',
+    hour: 7,
+    min: 30,
+  },
+  { time: '8:00 AM', activity: 'College Lectures start', icon: '📚', hour: 8, min: 0 },
+  {
+    time: '1:00 PM',
+    activity: 'Lunch time (high protein packed or canteen choice)',
+    icon: '🍱',
+    hour: 13,
+    min: 0,
+  },
+  {
+    time: '5:00 PM',
+    activity: 'College ends — Walk home / light stretches',
+    icon: '🏠',
+    hour: 17,
+    min: 0,
+  },
+  { time: '5:30 PM', activity: 'Pre-workout Snack + Hydration', icon: '🥜', hour: 17, min: 30 },
+  { time: '6:00 PM', activity: 'High-intensity Workout (45 min)', icon: '💪', hour: 18, min: 0 },
+  {
+    time: '7:15 PM',
+    activity: 'Dinner (light carbs, maximum protein)',
+    icon: '🍽️',
+    hour: 19,
+    min: 15,
+  },
+  {
+    time: '10:00 PM',
+    activity: 'Prep next day meals + reflection journal',
+    icon: '📓',
+    hour: 22,
+    min: 0,
+  },
+  { time: '11:00 PM', activity: 'Sleep (Dark room, screen-free)', icon: '😴', hour: 23, min: 0 },
+]
+
+// ── DIET PLAN ─────────────────────────────────────────────────────────────────
+export const DIET_PLAN = {
+  Monday: {
+    calories: 1950,
+    breakfast: {
+      meal: '3 scrambled eggs + 1 plain dosa (light oil)',
+      protein: '~30g',
+      calories: 420,
+      detail: 'Cook eggs with minimal ghee/butter, serve with light homemade coconut chutney.',
+    },
+    lunch: {
+      meal: 'Thick Masoor Dal + Okra fry + 1 cup basmati rice',
+      protein: '~18g',
+      calories: 560,
+      detail: 'Focus on eating more dal. Control rice quantity strictly.',
+    },
+    snack: {
+      meal: 'Roasted Chana (handful) + 1 medium banana',
+      protein: '~8g',
+      calories: 230,
+      detail: 'Carry this in your college bag to avoid canteen fast foods.',
+    },
+    dinner: {
+      meal: '2 egg omelette with bell peppers + onion tomato salad + 1 dosa',
+      protein: '~22g',
+      calories: 380,
+      detail: 'Excellent recovery dinner, keep it simple.',
+    },
+  },
+  Tuesday: {
+    calories: 1900,
+    breakfast: {
+      meal: '4 boiled eggs + 1 glass low-fat milk',
+      protein: '~36g',
+      calories: 400,
+      detail: 'Salt and pepper only. Simple, quick breakfast before morning commute.',
+    },
+    lunch: {
+      meal: 'Tender chicken curry (150g) + dal + 1 dry chapati',
+      protein: '~40g',
+      calories: 600,
+      detail: 'Skip the rice entirely today. Double down on protein.',
+    },
+    snack: {
+      meal: 'Peanuts (small fistful) + 1 fresh apple',
+      protein: '~7g',
+      calories: 210,
+      detail: 'Good fats and dietary fiber to keep you full.',
+    },
+    dinner: {
+      meal: 'Egg fried brown rice (2 eggs, low sodium, loaded with green peas)',
+      protein: '~20g',
+      calories: 450,
+      detail: 'Use cold pre-cooked brown rice for better structure with minimal oil.',
+    },
+  },
+  Wednesday: {
+    calories: 1880,
+    breakfast: {
+      meal: 'Plain oatmeal + 2 whole boiled eggs',
+      protein: '~22g',
+      calories: 390,
+      detail: 'Cook oats in milk or water, add cinnamon powder, zero sugar.',
+    },
+    lunch: {
+      meal: 'Grilled fish (150g) + sautéed okra + 1 small cup rice',
+      protein: '~38g',
+      calories: 540,
+      detail: 'Prefer fish like mackerel or sardine for healthy omega-3 fatty acids.',
+    },
+    snack: {
+      meal: 'Greek yogurt / thick curd (1 cup) + handful of papaya',
+      protein: '~8g',
+      calories: 190,
+      detail: 'Supports digestive gut microflora and protein syntheses.',
+    },
+    dinner: {
+      meal: 'Mug Dal soup + small potato fry (baked) + 1 dosa',
+      protein: '~18g',
+      calories: 410,
+      detail: 'Limit potato portion to 80g max.',
+    },
+  },
+  Thursday: {
+    calories: 2000,
+    breakfast: {
+      meal: '3 whole eggs (boiled/sunny-side) + fresh papaya slices',
+      protein: '~21g',
+      calories: 380,
+      detail: 'Helps digest protein with natural papain enzymes in papaya.',
+    },
+    lunch: {
+      meal: 'Chicken breast strips (150g) + dal + mixed stir-fry veggies + 1 chapati',
+      protein: '~42g',
+      calories: 620,
+      detail: 'A powerhouse lunch. Squeeze half a lemon over chicken for iron absorption.',
+    },
+    snack: {
+      meal: 'Roasted chana + plenty of water',
+      protein: '~8g',
+      calories: 200,
+      detail: 'Great crunch substitute for junk chips.',
+    },
+    dinner: {
+      meal: 'Double egg white & single whole egg omelette + lemon rice (small cup)',
+      protein: '~22g',
+      calories: 400,
+      detail: 'Eat dinner at least 2 hours before sleeping.',
+    },
+  },
+  Friday: {
+    calories: 1920,
+    breakfast: {
+      meal: 'Oats with chia seeds + 2 eggs + milk',
+      protein: '~28g',
+      calories: 430,
+      detail: 'Chia seeds add fiber and help control insulin spikes.',
+    },
+    lunch: {
+      meal: 'Sautéed fish (150g) + ladies finger masala + 1 cup brown rice',
+      protein: '~36g',
+      calories: 560,
+      detail: 'Low calorie, massive protein lunch. Sip warm water after meals.',
+    },
+    snack: {
+      meal: '1 banana + roasted peanuts',
+      protein: '~7g',
+      calories: 220,
+      detail: 'Instant potassium and energy booster before your weekend workouts.',
+    },
+    dinner: {
+      meal: 'Clear hot chicken soup with veggies (150g chicken) + 1 homemade dosa',
+      protein: '~35g',
+      calories: 430,
+      detail: 'Light on stomach, heavy on recovery protein.',
+    },
+  },
+  Saturday: {
+    calories: 2050,
+    breakfast: {
+      meal: '3 eggs omelette + 2 plain dosas (light oil, homemade)',
+      protein: '~28g',
+      calories: 480,
+      detail: 'Slow weekend breakfast. Enjoy with family but control portions.',
+    },
+    lunch: {
+      meal: 'Rich chicken curry (150g) + yellow dal tadka + mixed veg sabzi + 1 chapati',
+      protein: '~45g',
+      calories: 650,
+      detail: 'Keep curry gravy light and low in cream/butter.',
+    },
+    snack: {
+      meal: 'Low fat curd + seasonal fruit + 6 almonds',
+      protein: '~10g',
+      calories: 240,
+      detail: 'Healthy fats from almonds support hormone regulation.',
+    },
+    dinner: {
+      meal: 'Baked potato (1 small) + 2 boiled eggs + cucumber salad',
+      protein: '~22g',
+      calories: 360,
+      detail: 'Low-effort weekend recovery meal.',
+    },
+  },
+  Sunday: {
+    calories: 1850,
+    breakfast: {
+      meal: '3 egg white omelette + 1 glass milk + 1 orange',
+      protein: '~30g',
+      calories: 390,
+      detail: 'Keep it light on rest day morning.',
+    },
+    lunch: {
+      meal: 'Controlled Treat: 1 plate chicken biryani + onion raita',
+      protein: '~25g',
+      calories: 620,
+      detail: '⚠️ Portion control. Skip high-calorie desserts. Do not binge eat.',
+    },
+    snack: {
+      meal: 'Fresh sliced cucumber/carrots + handful of roasted chana',
+      protein: '~5g',
+      calories: 160,
+      detail: 'Keeps your hands busy instead of reaching for snacks.',
+    },
+    dinner: {
+      meal: 'Comfort dal khichdi (more dal than rice) + cucumber salad',
+      protein: '~18g',
+      calories: 380,
+      detail: 'Restores digestives for the upcoming hard week.',
+    },
+  },
+}
+
+// ── WORKOUTS ──────────────────────────────────────────────────────────────────
+export const WORKOUTS = {
+  Monday: {
+    type: 'PUSH DAY',
+    subtitle: 'Chest, Shoulders & Triceps',
+    color: 'from-rose-600 to-orange-500',
+    emoji: '💪',
+    exercises: [
+      {
+        name: 'Standard Push-ups',
+        sets: '3 × 10',
+        rest: '60s',
+        note: 'Drop to knees to finish sets if form breaks.',
+      },
+      {
+        name: 'Wide-grip Push-ups',
+        sets: '3 × 10',
+        rest: '60s',
+        note: 'Focuses on outer chest and shoulders.',
+      },
+      {
+        name: 'Sturdy Chair Dips',
+        sets: '3 × 12',
+        rest: '60s',
+        note: 'Keep back close to the chair edge. Focus on triceps.',
+      },
+      {
+        name: 'Pike Push-ups',
+        sets: '3 × 8',
+        rest: '90s',
+        note: 'Hips high in the air, lowering head towards the floor.',
+      },
+      {
+        name: 'Standard Core Plank',
+        sets: '3 × 40s',
+        rest: '45s',
+        note: "Squeeze glutes and core. Don't let hips sag.",
+      },
+      {
+        name: 'Oblique Side Plank',
+        sets: '2 × 30s/side',
+        rest: '45s',
+        note: 'Keeps sides tight and targets love handles.',
+      },
+    ],
+  },
+  Tuesday: {
+    type: 'LEGS + CORE',
+    subtitle: 'Lower Body & Abs',
+    color: 'from-blue-600 to-indigo-500',
+    emoji: '🦵',
+    exercises: [
+      {
+        name: 'Bodyweight Squats',
+        sets: '4 × 15',
+        rest: '60s',
+        note: 'Go low, thighs parallel to the ground. Burn fat.',
+      },
+      {
+        name: 'Sumo Squats (Wide stance)',
+        sets: '3 × 12',
+        rest: '60s',
+        note: 'Focus on inner thighs and glutes.',
+      },
+      {
+        name: 'Reverse Lunges',
+        sets: '3 × 10/leg',
+        rest: '60s',
+        note: 'Step back, keeping front knee at 90 degrees.',
+      },
+      {
+        name: 'Floor Glute Bridges',
+        sets: '3 × 15',
+        rest: '45s',
+        note: 'Squeeze glutes hard at the top position.',
+      },
+      {
+        name: 'Calf Raises',
+        sets: '4 × 20',
+        rest: '45s',
+        note: 'Hold 1 second at the peak extension.',
+      },
+      {
+        name: 'Bicycle Crunches',
+        sets: '3 × 15',
+        rest: '45s',
+        note: 'Opposite elbow to knee, slow and controlled.',
+      },
+      {
+        name: 'Lying Leg Raises',
+        sets: '3 × 12',
+        rest: '45s',
+        note: "Target lower abs. Don't let lower back arch.",
+      },
+    ],
+  },
+  Wednesday: {
+    type: 'CARDIO + CORE',
+    subtitle: 'Heart Rate & Endurance',
+    color: 'from-emerald-600 to-teal-500',
+    emoji: '🏃',
+    exercises: [
+      {
+        name: 'Power Brisk Walk / Jog',
+        sets: '40 Min Session',
+        rest: '—',
+        note: 'Fast pace, keep heart rate elevated.',
+      },
+      {
+        name: 'Jumping Jacks',
+        sets: '3 × 40',
+        rest: '30s',
+        note: 'Excellent total-body fat burning warm-up.',
+      },
+      {
+        name: 'High Knees',
+        sets: '3 × 30s',
+        rest: '30s',
+        note: 'Pump arms to match legs. Go fast.',
+      },
+      {
+        name: 'Mountain Climbers',
+        sets: '3 × 30s',
+        rest: '30s',
+        note: 'Engages core while elevating heart rate.',
+      },
+      {
+        name: 'Standard Plank',
+        sets: '3 × 45s',
+        rest: '45s',
+        note: 'Keep body in a completely straight line.',
+      },
+      {
+        name: 'Standard Crunches',
+        sets: '3 × 15',
+        rest: '30s',
+        note: 'Peel shoulders off floor, squeeze upper abdominals.',
+      },
+    ],
+  },
+  Thursday: {
+    type: 'PULL DAY',
+    subtitle: 'Back, Posterior Chain & Biceps',
+    color: 'from-violet-600 to-fuchsia-500',
+    emoji: '🏋️',
+    exercises: [
+      {
+        name: 'Towel Door Rows',
+        sets: '3 × 12',
+        rest: '60s',
+        note: 'Loop towel around door handles, hold ends, lean back and pull.',
+      },
+      {
+        name: 'Superman Hold',
+        sets: '3 × 10',
+        rest: '45s',
+        note: 'Lie face down, lift chest and legs, hold for 2 seconds.',
+      },
+      {
+        name: 'Reverse Snow Angels',
+        sets: '3 × 12',
+        rest: '45s',
+        note: 'Face down, sweep arms from hips to overhead.',
+      },
+      {
+        name: 'Doorframe Single-Arm Rows',
+        sets: '3 × 10/side',
+        rest: '60s',
+        note: 'Grip doorframe, lean back, pull body close.',
+      },
+      {
+        name: 'Plank Up-Downs',
+        sets: '3 × 8',
+        rest: '60s',
+        note: 'Move from elbow plank to push-up position.',
+      },
+      {
+        name: 'Wall Angels',
+        sets: '3 × 10',
+        rest: '45s',
+        note: 'Sit/stand against wall, keep elbows and wrists flat.',
+      },
+    ],
+  },
+  Friday: {
+    type: 'FULL BODY CIRCUIT',
+    subtitle: 'Fat Shredder',
+    color: 'from-red-600 to-rose-500',
+    emoji: '🔥',
+    exercises: [
+      {
+        name: 'Burpees (Moderate pace)',
+        sets: '4 × 8',
+        rest: '90s',
+        note: 'Ultimate metabolic booster. Take rest as needed.',
+      },
+      {
+        name: 'Standard Push-ups',
+        sets: '4 × 10',
+        rest: '60s',
+        note: 'Focus on clean depth and elbow alignment.',
+      },
+      {
+        name: 'Air Squats',
+        sets: '4 × 15',
+        rest: '60s',
+        note: 'Keep chest up and knees pushed outwards.',
+      },
+      {
+        name: 'Mountain Climbers',
+        sets: '4 × 30s',
+        rest: '45s',
+        note: 'Drive knees quickly to chest.',
+      },
+      {
+        name: 'Standard Plank Hold',
+        sets: '4 × 40s',
+        rest: '45s',
+        note: 'Tighten abs, quads, and glutes.',
+      },
+      {
+        name: 'Jumping Jacks (Finisher)',
+        sets: '4 × 30',
+        rest: '30s',
+        note: 'High intensity, keep breathing smooth.',
+      },
+    ],
+  },
+  Saturday: {
+    type: 'ACTIVE RECOVERY',
+    subtitle: 'Mobility & Flow',
+    color: 'from-cyan-600 to-blue-500',
+    emoji: '🧘',
+    exercises: [
+      {
+        name: 'Relaxed Long Walk',
+        sets: '45–60 Min',
+        rest: '—',
+        note: 'Preferably outdoors in fresh air. Keep it casual.',
+      },
+      {
+        name: 'Full Body Mobility Stretch',
+        sets: '15 Min Flow',
+        rest: '—',
+        note: 'Hold major muscle group stretches for 30 sec each.',
+      },
+      {
+        name: 'Casual Fun Sport / Swim',
+        sets: 'Optional',
+        rest: '—',
+        note: 'Play badminton, cricket, or swim with friends.',
+      },
+      {
+        name: 'Foam Rolling / Self Massage',
+        sets: '10 Min',
+        rest: '—',
+        note: 'Targets tight calves, thighs, and lower back.',
+      },
+    ],
+  },
+  Sunday: {
+    type: 'REST & PLAN',
+    subtitle: 'Re-Strategize',
+    color: 'from-zinc-600 to-zinc-500',
+    emoji: '😴',
+    exercises: [
+      {
+        name: 'Light Active Walk',
+        sets: '20–30 Min',
+        rest: '—',
+        note: 'Just to prevent physical stiffness.',
+      },
+      {
+        name: 'Gentle Hamstring & Back Stretch',
+        sets: '10 Min',
+        rest: '—',
+        note: "Prepares lower body for next week's squats.",
+      },
+      {
+        name: 'Weekly Meal Prep Preparation',
+        sets: '1 Hour',
+        rest: '—',
+        note: 'Boil eggs, slice vegetables, buy groceries.',
+      },
+      {
+        name: 'Reflection Journal & Check-in',
+        sets: '5 Min',
+        rest: '—',
+        note: 'Take measurements, upload weekly photo, review wins.',
+      },
+    ],
+  },
+}
+
+// ── HABITS ────────────────────────────────────────────────────────────────────
+export const HABITS = [
+  { name: 'Wake up by 6:00 AM', icon: '☀️', category: 'sleep' },
+  { name: '30 Min Morning Walk', icon: '🚶', category: 'fitness' },
+  { name: 'Drink 3.5L Water', icon: '💧', category: 'nutrition' },
+  { name: 'Packed College Lunch', icon: '🍱', category: 'nutrition' },
+  { name: 'Zero Soft Drinks', icon: '🚫', category: 'nutrition' },
+  { name: '45 Min Evening Workout', icon: '💪', category: 'fitness' },
+  { name: 'Protein in Every Meal', icon: '🥚', category: 'nutrition' },
+  { name: 'In Bed by 11:00 PM', icon: '🌙', category: 'sleep' },
+  { name: 'No Junk Food', icon: '🥗', category: 'nutrition' },
+  { name: 'Hit 10,000 Steps', icon: '👟', category: 'fitness' },
+]
+
+// ── GROCERIES ─────────────────────────────────────────────────────────────────
+export const GROCERIES = [
+  { item: 'Fresh Eggs (30-40 eggs / week)', category: 'Protein' },
+  { item: 'Boneless Chicken Breast (1kg)', category: 'Protein' },
+  { item: 'Fresh Fish (500g, Mackerel)', category: 'Protein' },
+  { item: 'Yellow Dal / Masoor Dal / Toor Dal', category: 'Protein/Carbs' },
+  { item: 'Low-fat Greek Yogurt / Curd (500g)', category: 'Protein/Gut' },
+  { item: 'Raw Chia Seeds & Cinnamon Powder', category: 'Micro' },
+  { item: 'Whole Rolled Oats', category: 'Carbs/Fiber' },
+  { item: 'Roasted Saltless Chana (Chickpeas)', category: 'Snacks' },
+  { item: 'Fresh Ladies Finger & Mixed Veggies', category: 'Vitamins/Fiber' },
+  { item: 'Seasonal Fruits (Papaya, Apple, Oranges)', category: 'Vitamins' },
+  { item: 'Raw Almonds & Peanuts', category: 'Healthy Fats' },
+  { item: 'Brown Basmati Rice', category: 'Carbs' },
+]
+
+// ── ACHIEVEMENTS ──────────────────────────────────────────────────────────────
+export const ACHIEVEMENTS = [
+  {
+    id: 'first_day',
+    title: 'First Step',
+    desc: 'Complete your first day of habits',
+    icon: '🎯',
+    xp: 50,
+    category: 'milestone',
+  },
+  {
+    id: 'streak_7',
+    title: '7-Day Warrior',
+    desc: 'Maintain an 80%+ habit streak for 7 days',
+    icon: '🔥',
+    xp: 200,
+    category: 'streak',
+  },
+  {
+    id: 'streak_30',
+    title: 'Iron Discipline',
+    desc: '30-day habit streak achieved',
+    icon: '⚔️',
+    xp: 1000,
+    category: 'streak',
+  },
+  {
+    id: 'water_week',
+    title: 'Hydration King',
+    desc: 'Hit 3.5L water goal for 7 days straight',
+    icon: '💧',
+    xp: 150,
+    category: 'nutrition',
+  },
+  {
+    id: 'workout_10',
+    title: '10 Workouts Done',
+    desc: 'Complete 10 workout sessions',
+    icon: '💪',
+    xp: 300,
+    category: 'fitness',
+  },
+  {
+    id: 'workout_100',
+    title: 'Century Club',
+    desc: 'Complete 100 workout sessions',
+    icon: '🏆',
+    xp: 2000,
+    category: 'fitness',
+  },
+  {
+    id: 'steps_100k',
+    title: '100K Steps',
+    desc: 'Accumulate 100,000 total steps',
+    icon: '👟',
+    xp: 500,
+    category: 'fitness',
+  },
+  {
+    id: 'weight_loss_2',
+    title: 'First 2kg Lost',
+    desc: 'Lose your first 2 kilograms',
+    icon: '📉',
+    xp: 400,
+    category: 'progress',
+  },
+  {
+    id: 'protein_goal',
+    title: 'Protein Master',
+    desc: 'Hit 120g+ protein for 7 days straight',
+    icon: '🥚',
+    xp: 250,
+    category: 'nutrition',
+  },
+  {
+    id: 'sleep_week',
+    title: 'Sleep Champion',
+    desc: 'Log 7+ hours sleep for 7 days',
+    icon: '😴',
+    xp: 200,
+    category: 'wellness',
+  },
+  {
+    id: 'perfect_week',
+    title: 'Perfect Week',
+    desc: '100% habit compliance for a full week',
+    icon: '⭐',
+    xp: 750,
+    category: 'milestone',
+  },
+  {
+    id: 'journal_week',
+    title: 'Reflection Master',
+    desc: 'Journal for 7 consecutive days',
+    icon: '📓',
+    xp: 180,
+    category: 'wellness',
+  },
+]
+
+// ── CHALLENGES ────────────────────────────────────────────────────────────────
+export const CHALLENGES = [
+  {
+    id: 'fat_loss_30',
+    title: '30-Day Fat Loss',
+    desc: 'Complete the full 30-day cutting plan',
+    duration: 30,
+    icon: '🔥',
+    color: 'from-red-600 to-orange-500',
+    reward: 1500,
+  },
+  {
+    id: 'steps_10k',
+    title: '10K Daily Steps',
+    desc: 'Hit 10,000 steps every day for 14 days',
+    duration: 14,
+    icon: '👟',
+    color: 'from-blue-600 to-cyan-500',
+    reward: 600,
+  },
+  {
+    id: 'no_sugar',
+    title: 'No Sugar Challenge',
+    desc: 'Zero liquid sugar for 21 days straight',
+    duration: 21,
+    icon: '🚫',
+    color: 'from-purple-600 to-pink-500',
+    reward: 900,
+  },
+  {
+    id: 'hydration',
+    title: 'Hydration Challenge',
+    desc: 'Drink 3.5L water every day for 10 days',
+    duration: 10,
+    icon: '💧',
+    color: 'from-sky-600 to-blue-500',
+    reward: 400,
+  },
+  {
+    id: 'early_wake',
+    title: 'Early Bird Challenge',
+    desc: 'Wake up by 6 AM for 14 days',
+    duration: 14,
+    icon: '☀️',
+    color: 'from-amber-600 to-yellow-500',
+    reward: 600,
+  },
+]
+
+// ── MOTIVATIONAL QUOTES ───────────────────────────────────────────────────────
+export const QUOTES = [
+  "The only bad workout is the one that didn't happen.",
+  "Your body can stand almost anything. It's your mind you have to convince.",
+  "Don't wish for it. Work for it.",
+  'Success is the sum of small efforts repeated day in and day out.',
+  'Fall in love with the process and the results will come.',
+  "You don't have to be great to start, but you have to start to be great.",
+  'Discipline is choosing between what you want now and what you want most.',
+  "Take care of your body. It's the only place you have to live.",
+  'Push yourself because no one else is going to do it for you.',
+  'The pain you feel today will be the strength you feel tomorrow.',
+]
+
+export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+export const DAY_MAPPING = {
+  Mon: 'Monday',
+  Tue: 'Tuesday',
+  Wed: 'Wednesday',
+  Thu: 'Thursday',
+  Fri: 'Friday',
+  Sat: 'Saturday',
+  Sun: 'Sunday',
+}
+export const WEEKS = ['Week 1', 'Week 2', 'Week 3', 'Week 4']
