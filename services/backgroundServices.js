@@ -2,6 +2,7 @@ import { dbInstance } from './db.js'
 import { healthSyncEngine } from './healthSyncEngine.js'
 import { nativeBridge } from './native.js'
 import { syncEngine } from './sync.js'
+import { notificationScheduler } from './notificationScheduler.js'
 
 class BackgroundServicesManager {
   constructor() {
@@ -70,39 +71,9 @@ class BackgroundServicesManager {
 
   async scheduleReminders() {
     try {
-      this.log('Reminders', 'Analyzing schedule for pending active reminders...')
-      const today = new Date().toISOString().slice(0, 10)
-      const waterLog = (await dbInstance.get('water', today)) || 0
-      const hour = new Date().getHours()
-      let scheduledCount = 0
-
-      if (waterLog < 2000 && hour >= 10 && hour <= 20) {
-        await nativeBridge.scheduleNotification({
-          id: 101,
-          title: '💧 Stay Hydrated!',
-          body: `You logged ${waterLog}ml water today. Keep up your metabolism, sip 300ml now!`,
-          scheduleAt: new Date(Date.now() + 1000 * 60 * 30),
-        })
-        scheduledCount++
-      }
-
-      const exercises = (await dbInstance.get('exercises', today)) || {}
-      const workoutDone = Object.values(exercises).some(Boolean)
-      if (!workoutDone && hour < 17) {
-        const scheduledTime = new Date()
-        scheduledTime.setHours(18, 0, 0, 0)
-        if (scheduledTime.getTime() > Date.now()) {
-          await nativeBridge.scheduleNotification({
-            id: 102,
-            title: '💪 Workout Time!',
-            body: `Don't miss today's training routine. Log and complete your exercises!`,
-            scheduleAt: scheduledTime,
-          })
-          scheduledCount++
-        }
-      }
-
-      this.log('Reminders', `Scheduled ${scheduledCount} active reminders successfully.`, 'success')
+      this.log('Reminders', 'Running notification scheduler engine to refresh alarms...')
+      await notificationScheduler.scheduleAll()
+      this.log('Reminders', 'Reminders successfully verified and scheduled.', 'success')
     } catch (e) {
       this.log('Reminders', `Reminder scheduling failed: ${e.message}`, 'error')
     }

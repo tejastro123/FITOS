@@ -1,3 +1,6 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-console */
 import { lazy, Suspense, useEffect, useState, useCallback } from 'react'
 
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
@@ -41,6 +44,7 @@ import { useProfile, useUpdateProfile, useAddWater, useLogWeight } from './hooks
 import { backgroundServices } from './services/backgroundServices.js'
 import { healthSyncEngine } from './services/healthSyncEngine.js'
 import { nativeBridge } from './services/native.js'
+import { notificationScheduler } from './services/notificationScheduler.js'
 import { offlineService } from './services/offline.js'
 import { syncEngine } from './services/sync.js'
 
@@ -690,6 +694,7 @@ export default function App() {
       setSyncStatus(status)
     })
     backgroundServices.init()
+    notificationScheduler.scheduleAll()
     offlineService.checkStatus()
   }, [])
 

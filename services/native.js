@@ -85,7 +85,7 @@ class NativeBridge {
   }
 
   // ── LOCAL NOTIFICATIONS ───────────────────────────────────────────────────
-  async scheduleNotification({ id = 1, title, body, scheduleAt = new Date(Date.now() + 5000) }) {
+  async scheduleNotification({ id = 1, title, body, scheduleAt = null, schedule = null }) {
     if (this.isNative() && LocalNotifications) {
       try {
         const hasPermission = await LocalNotifications.checkPermissions()
@@ -93,13 +93,15 @@ class NativeBridge {
           await LocalNotifications.requestPermissions()
         }
 
+        const scheduleConfig = schedule || { at: scheduleAt || new Date(Date.now() + 5000) }
+
         await LocalNotifications.schedule({
           notifications: [
             {
               title,
               body,
               id,
-              schedule: { at: scheduleAt },
+              schedule: scheduleConfig,
               sound: null,
               attachments: null,
               actionTypeId: '',
@@ -117,7 +119,8 @@ class NativeBridge {
     // Web Fallback: Web Notification API
     if ('Notification' in window) {
       if (Notification.permission === 'granted') {
-        const delay = scheduleAt.getTime() - Date.now()
+        const targetDate = scheduleAt || (schedule?.at) || new Date(Date.now() + 5000)
+        const delay = targetDate.getTime() - Date.now()
         setTimeout(
           () => {
             new Notification(title, { body, icon: '/favicon.ico' })
@@ -128,10 +131,11 @@ class NativeBridge {
       } else if (Notification.permission !== 'denied') {
         const permission = await Notification.requestPermission()
         if (permission === 'granted') {
-          const delay = scheduleAt.getTime() - Date.now()
+          const targetDate = scheduleAt || (schedule?.at) || new Date(Date.now() + 5000)
+          const delay = targetDate.getTime() - Date.now()
           setTimeout(
             () => {
-              new Notification(title, { body })
+              new Notification(title, { body, icon: '/favicon.ico' })
             },
             Math.max(0, delay)
           )
@@ -142,6 +146,50 @@ class NativeBridge {
 
     console.log(`[Notification Sim] Scheduled: "${title}" - "${body}"`)
     return false
+  }
+
+  async cancelNotification(id) {
+    if (this.isNative() && LocalNotifications) {
+      try {
+        await LocalNotifications.cancel({ notifications: [{ id }] })
+        console.log(`[Native Notification Cancelled] ID: ${id}`)
+        return true
+      } catch (err) {
+        console.warn('Native notification cancel failed:', err)
+      }
+    }
+    console.log(`[Notification Sim] Cancelled notification ID: ${id}`)
+    return false
+  }
+
+  async cancelAllNotifications() {
+    if (this.isNative() && LocalNotifications) {
+      try {
+        const pending = await LocalNotifications.getPending()
+        if (pending.notifications.length > 0) {
+          await LocalNotifications.cancel({ notifications: pending.notifications })
+        }
+        console.log('[Native Notifications] Cancelled all pending notifications')
+        return true
+      } catch (err) {
+        console.warn('Native notification cancel all failed:', err)
+      }
+    }
+    console.log('[Notification Sim] Cancelled all pending notifications')
+    return false
+  }
+
+  async getPendingNotifications() {
+    if (this.isNative() && LocalNotifications) {
+      try {
+        const pending = await LocalNotifications.getPending()
+        return pending.notifications
+      } catch (err) {
+        console.warn('Native get pending notifications failed:', err)
+        return []
+      }
+    }
+    return []
   }
 
   // ── CAMERA INTEGRATION ─────────────────────────────────────────────────────
